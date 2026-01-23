@@ -16,7 +16,6 @@
 body{
   background: radial-gradient(circle at top, #141421, #050509);
   color:#e6e6e6;
-  overflow-x:hidden;
 }
 
 /* HERO */
@@ -32,14 +31,12 @@ body{
 
 .hero h1{
   font-size:3rem;
-  letter-spacing:2px;
 }
 
 .hero p{
   margin-top:20px;
-  font-size:1.1rem;
-  color:#aaa;
   max-width:600px;
+  color:#aaa;
 }
 
 /* TIMELINE */
@@ -53,7 +50,7 @@ body{
 .event{
   border-left:2px solid #444;
   padding-left:25px;
-  margin-bottom:55px;
+  margin-bottom:60px;
   opacity:0;
   transform:translateY(30px);
   transition:1s ease;
@@ -78,11 +75,24 @@ body{
   border-color:#3ddc97;
 }
 
+/* typing cursor */
+.cursor{
+  display:inline-block;
+  width:8px;
+  background:#aaa;
+  margin-left:2px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,50%,100%{opacity:1}
+  25%,75%{opacity:0}
+}
+
 /* FOOTER */
 footer{
   text-align:center;
   padding:60px 20px;
-  font-size:0.95rem;
   color:#777;
 }
 
@@ -90,14 +100,14 @@ footer{
 .popup{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,0.85);
+  background:rgba(0,0,0,0.88);
   display:flex;
   justify-content:center;
   align-items:center;
-  z-index:999;
   opacity:0;
   pointer-events:none;
-  transition:0.8s ease;
+  transition:1s ease;
+  z-index:999;
 }
 
 .popup.active{
@@ -108,30 +118,23 @@ footer{
 .popup-box{
   background:#0d0d16;
   border:1px solid #333;
-  padding:40px;
-  max-width:520px;
+  padding:45px;
+  max-width:550px;
   text-align:center;
-  animation:fadeUp 1s ease;
 }
 
 .popup-box p{
   font-size:1.1rem;
   line-height:1.9;
-  color:#eee;
 }
 
 .popup-box button{
-  margin-top:25px;
-  padding:10px 22px;
+  margin-top:30px;
+  padding:10px 25px;
   background:none;
   border:1px solid #555;
   color:#aaa;
   cursor:pointer;
-}
-
-@keyframes fadeUp{
-  from{transform:translateY(20px);opacity:0}
-  to{transform:translateY(0);opacity:1}
 }
 </style>
 </head>
@@ -141,10 +144,10 @@ footer{
 <section class="hero">
   <h1>A Quiet Journey</h1>
   <p>
-    Kuch log hamari zindagi mein isliye nahi aate  
+    Kuch log zindagi mein isliye nahi aate  
     ke saath reh sakein…  
     balki isliye aate hain  
-    ke hum kabhi unhein bhool na paayein.
+    ke hum kabhi waise na reh paayein jaise pehle the.
   </p>
 </section>
 
@@ -157,80 +160,43 @@ footer{
       Online classes ke beech  
       notes ke liye message aata tha.  
       Us waqt nahi pata tha  
-      ke ye chhoti si baat  
-      ek din itni gehri yaad ban jaayegi.
+      ke ye shuruaat ek din itni gehri yaad ban jaayegi.
     </p>
   </div>
 
-  <div class="event">
-    <span>End of Class 6</span>
+  <!-- HEARTBEAT EVENT -->
+  <div class="event" id="heartbeatEvent">
+    <span>End of Class 6 · Oral Test</span>
     <p>
-      Achaanak block.  
-      Na koi wajah, na koi shikayat.  
-      Phir oral test mein use dekha —  
+      Oral test ke din use dekha.  
       Hindi ma’am use daant rahi thi.  
-      Aur us ek pal mein  
-      mera dil uske saath khada ho gaya.
+      Wo khadi thi — aankhen neeche.  
+      <br><br>
+      Mera dil tez dhadka,  
+      par main khada nahi hua.  
+      Main sirf sochta raha.  
+      <br><br>
+      Us din wo  
+      mere dil aur dimag dono mein  
+      rehne lagi.
     </p>
   </div>
 
   <div class="event">
-    <span>Class 7</span>
+    <span>Class 7 & 8</span>
     <p>
-      Block nahi tha.  
-      Notes exchange hue.  
-      Main paas tha…  
-      par kehne ke liye kuch bhi nahi tha.
-    </p>
-  </div>
-
-  <div class="event">
-    <span>Class 8</span>
-    <p>
-      Classmates the hum.  
-      Lekin meri aankhen har baar  
-      usi jagah jaakar ruk jaati thi.  
-      Malka ma’am ke words aaj bhi yaad hain —  
+      Hum classmates the.  
+      Main use dekhta raha.  
+      Malka ma’am ke shabd aaj bhi yaad hain —  
       <em>“Wahan kyun dekh rahe ho?”</em>  
-      Kaise batata…  
-      jab dil udhar tha.
+      Jawab mere paas kabhi tha hi nahi.
     </p>
   </div>
 
-  <div class="event">
-    <span>After Class 8</span>
-    <p>
-      School chhod diya.  
-      Phir ek din propose kiya.  
-      Jawab tha — “No.”  
-      Aur saath mein ek warning ⚠️.  
-      Us din sirf reject nahi hua…  
-      main andar se bhi toot gaya.
-    </p>
-  </div>
-
-  <div class="event">
-    <span>Class 11</span>
-    <p>
-      Phir hum friends bane.  
-      Sab theek lagne laga…  
-      jab tak usne kaha —  
-      “Main bhai-behen ka rishta chahti hoon.”  
-      Maine haan keh diya,  
-      aur dil ne chupchaap ro diya.
-    </p>
-  </div>
-
+  <!-- ISOLATION WITH TYPING -->
   <div class="event isolation">
     <span>Isolation</span>
-    <p>
-      Phir aaya akelapan.  
-      Log nahi, sirf kitaabein.  
-      <em>The Art of Seduction</em>,  
-      <em>The Laws of Human Nature</em>.  
-      Maine kisi ko jeetna nahi seekha…  
-      maine khud ko khona band kiya.
-    </p>
+    <p id="typingText"></p>
   </div>
 
   <div class="event closure">
@@ -240,7 +206,7 @@ footer{
       Apni feelings ko khud hi khatam kiya.  
       Kyunki kabhi-kabhi  
       chhod dena hi  
-      sabse badi mohabbat hoti hai.
+      sabse gehra pyaar hota hai.
     </p>
   </div>
 
@@ -248,48 +214,104 @@ footer{
 
 <footer>
   <p>
-    Shayad ye kahani kabhi us tak na pahuche…  
-    par jo main hoon aaj,  
-    usmein uska hissa hamesha rahega.
+    Ye kahani khatam ho gayi…  
+    par iska asar nahi.
   </p>
 </footer>
+
+<!-- HEARTBEAT SOUND -->
+<audio id="heartbeat" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9c94b63d68.mp3" type="audio/mpeg">
+</audio>
 
 <!-- POPUP -->
 <div class="popup" id="popup">
   <div class="popup-box">
     <p>
-      Agar tum ye padh rahi ho…  
-      toh ek baat yaad rakhna —  
+      Agar tum yahan tak pahunchi ho…  
+      toh shayad tum samajh chuki ho.  
       <br><br>
       Maine tumse kabhi kuch maanga nahi.  
-      Bas tumhe mehsoos kiya…  
-      aur phir khud hi chhod diya.  
+      Na pyaar, na saath.  
+      Sirf tumhari yaad ko  
+      shor banne se roka.  
       <br><br>
-      Kuch pyaar  
-      milne ke liye nahi hote…  
-      wo bas zinda reh jaate hain.
+      Kuch log hamari zindagi mein  
+      reh kar nahi…  
+      humare andar reh kar  
+      chhod jaate hain.
     </p>
     <button onclick="closePopup()">Close</button>
   </div>
 </div>
 
 <script>
+/* fade in */
 const events = document.querySelectorAll(".event");
-
 const observer = new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.style.opacity=1;
-      entry.target.style.transform="translateY(0)";
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity=1;
+      e.target.style.transform="translateY(0)";
     }
   });
 },{threshold:0.2});
-
 events.forEach(e=>observer.observe(e));
 
-// popup after scroll end
+/* heartbeat */
+const heartbeat = document.getElementById("heartbeat");
+const heartbeatEvent = document.getElementById("heartbeatEvent");
+
+const heartObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      heartbeat.volume = 0.3;
+      heartbeat.play();
+    } else {
+      heartbeat.pause();
+    }
+  });
+},{threshold:0.6});
+
+heartObserver.observe(heartbeatEvent);
+
+/* typing isolation */
+const text = `Phir maine isolation chuna.
+Log nahi, khud se baat karne ke liye.
+
+The Art of Seduction,
+The Laws of Human Nature.
+
+Maine seekha kaise emotions control karte hain,
+aur kaise emotions hume control karte hain.
+
+Maine kisi ko jeetna nahi seekha.
+Maine apna emotional self master karna seekha.`;
+
+let i=0;
+const typingBox = document.getElementById("typingText");
+
+function typeText(){
+  if(i<text.length){
+    typingBox.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText,40);
+  }
+}
+
+const isoObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && typingBox.innerHTML===""){
+      typeText();
+    }
+  });
+},{threshold:0.6});
+
+isoObserver.observe(typingBox);
+
+/* popup at end */
 window.addEventListener("scroll", ()=>{
-  if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 10){
+  if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 5){
     document.getElementById("popup").classList.add("active");
   }
 });
