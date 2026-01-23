@@ -1,108 +1,303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>A Quiet Journey</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>A Quiet Journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Georgia", serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #141421, #050509);
+  color:#e6e6e6;
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:3rem;
+  letter-spacing:2px;
+}
+
+.hero p{
+  margin-top:20px;
+  font-size:1.1rem;
+  color:#aaa;
+  max-width:600px;
+}
+
+/* TIMELINE */
+.timeline{
+  width:85%;
+  max-width:850px;
+  margin:auto;
+  padding:80px 0;
+}
+
+.event{
+  border-left:2px solid #444;
+  padding-left:25px;
+  margin-bottom:55px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s ease;
+}
+
+.event span{
+  color:#888;
+  font-size:0.85rem;
+}
+
+.event p{
+  margin-top:10px;
+  font-size:1.05rem;
+  line-height:1.8;
+}
+
+.isolation{
+  border-color:#6b5cff;
+}
+
+.closure{
+  border-color:#3ddc97;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:60px 20px;
+  font-size:0.95rem;
+  color:#777;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  opacity:0;
+  pointer-events:none;
+  transition:0.8s ease;
+}
+
+.popup.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.popup-box{
+  background:#0d0d16;
+  border:1px solid #333;
+  padding:40px;
+  max-width:520px;
+  text-align:center;
+  animation:fadeUp 1s ease;
+}
+
+.popup-box p{
+  font-size:1.1rem;
+  line-height:1.9;
+  color:#eee;
+}
+
+.popup-box button{
+  margin-top:25px;
+  padding:10px 22px;
+  background:none;
+  border:1px solid #555;
+  color:#aaa;
+  cursor:pointer;
+}
+
+@keyframes fadeUp{
+  from{transform:translateY(20px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+</style>
 </head>
+
 <body>
 
-  <section class="hero">
-    <h1>A Quiet Journey</h1>
-    <p>Ye love story nahi hai. Ye growth ki kahani hai.</p>
-  </section>
+<section class="hero">
+  <h1>A Quiet Journey</h1>
+  <p>
+    Kuch log hamari zindagi mein isliye nahi aate  
+    ke saath reh sakein…  
+    balki isliye aate hain  
+    ke hum kabhi unhein bhool na paayein.
+  </p>
+</section>
 
-  <section class="timeline">
+<section class="timeline">
 
-    <div class="event">
-      <span>Class 6 · Online Classes</span>
-      <p>
-        Ek ladki thi — Anum Rahi.  
-        Online class ke time wo mujhse notes ke liye text karti thi.  
-        Chhoti si baatein. Simple days.
-      </p>
-    </div>
-
-    <div class="event">
-      <span>End of Class 6</span>
-      <p>
-        Class 6 ke end mein usne mujhe block kar diya.  
-        Phir school ke oral test mein use dekha —  
-        Hindi ma’am usse daant rahi thi.  
-        Usi din mujhe uspar crush ho gaya.
-      </p>
-    </div>
-
-    <div class="event">
-      <span>Class 7</span>
-      <p>
-        Class 7 mein usne mujhe block nahi kiya.  
-        Hum notes exchange karte the.  
-        Feelings thi, par kaha nahi.
-      </p>
-    </div>
-
-    <div class="event">
-      <span>Class 8</span>
-      <p>
-        Class 8 mein sab normal tha.  
-        Hum sirf classmates the.  
-        Main use class mein dekhte rehta tha.  
-        Malka ma’am bolti thi —  
-        “Wahan kyun dekh rahe ho baar-baar?”
-      </p>
-    </div>
-
-    <div class="event">
-      <span>After Class 8</span>
-      <p>
-        Maine school chhod diya.  
-        Kuch time baad maine propose kiya.  
-        Rejection mila — ek warning ke saath ⚠️.
-      </p>
-    </div>
-
-    <div class="event">
-      <span>Class 11</span>
-      <p>
-        Class 11 mein hum phir friends bane.  
-        Lekin kuch time baad usne kaha —  
-        “Main bhai-behen ka rishta rakhna chahti hoon.”
-      </p>
-    </div>
-
-    <div class="event isolation">
-      <span>Isolation</span>
-      <p>
-        Main khud se door ho gaya —  
-        sirf books aur silence.  
-        <em>The Art of Seduction</em>  
-        <em>The Laws of Human Nature</em>  
-        Maine manipulation nahi,  
-        apne emotions pe control seekha.
-      </p>
-    </div>
-
-    <div class="event closure">
-      <span>23 January 2026</span>
-      <p>
-        Is din maine usse apni behen maana.  
-        Maine apni feelings khatam ki.  
-        Main haar nahi gaya —  
-        maine shanti chuni.
-      </p>
-    </div>
-
-  </section>
-
-  <footer>
+  <div class="event">
+    <span>Class 6 · Online Classes</span>
     <p>
-      Kuch kahaniyaan aage badhne ke liye nahi hoti.  
-      Wo hume complete karne ke liye hoti hain.
+      Ek ladki thi — Anum Rahi.  
+      Online classes ke beech  
+      notes ke liye message aata tha.  
+      Us waqt nahi pata tha  
+      ke ye chhoti si baat  
+      ek din itni gehri yaad ban jaayegi.
     </p>
-  </footer>
+  </div>
 
-  <script src="script.js"></script>
+  <div class="event">
+    <span>End of Class 6</span>
+    <p>
+      Achaanak block.  
+      Na koi wajah, na koi shikayat.  
+      Phir oral test mein use dekha —  
+      Hindi ma’am use daant rahi thi.  
+      Aur us ek pal mein  
+      mera dil uske saath khada ho gaya.
+    </p>
+  </div>
+
+  <div class="event">
+    <span>Class 7</span>
+    <p>
+      Block nahi tha.  
+      Notes exchange hue.  
+      Main paas tha…  
+      par kehne ke liye kuch bhi nahi tha.
+    </p>
+  </div>
+
+  <div class="event">
+    <span>Class 8</span>
+    <p>
+      Classmates the hum.  
+      Lekin meri aankhen har baar  
+      usi jagah jaakar ruk jaati thi.  
+      Malka ma’am ke words aaj bhi yaad hain —  
+      <em>“Wahan kyun dekh rahe ho?”</em>  
+      Kaise batata…  
+      jab dil udhar tha.
+    </p>
+  </div>
+
+  <div class="event">
+    <span>After Class 8</span>
+    <p>
+      School chhod diya.  
+      Phir ek din propose kiya.  
+      Jawab tha — “No.”  
+      Aur saath mein ek warning ⚠️.  
+      Us din sirf reject nahi hua…  
+      main andar se bhi toot gaya.
+    </p>
+  </div>
+
+  <div class="event">
+    <span>Class 11</span>
+    <p>
+      Phir hum friends bane.  
+      Sab theek lagne laga…  
+      jab tak usne kaha —  
+      “Main bhai-behen ka rishta chahti hoon.”  
+      Maine haan keh diya,  
+      aur dil ne chupchaap ro diya.
+    </p>
+  </div>
+
+  <div class="event isolation">
+    <span>Isolation</span>
+    <p>
+      Phir aaya akelapan.  
+      Log nahi, sirf kitaabein.  
+      <em>The Art of Seduction</em>,  
+      <em>The Laws of Human Nature</em>.  
+      Maine kisi ko jeetna nahi seekha…  
+      maine khud ko khona band kiya.
+    </p>
+  </div>
+
+  <div class="event closure">
+    <span>23 January 2026</span>
+    <p>
+      Is din maine usey behen maana.  
+      Apni feelings ko khud hi khatam kiya.  
+      Kyunki kabhi-kabhi  
+      chhod dena hi  
+      sabse badi mohabbat hoti hai.
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  <p>
+    Shayad ye kahani kabhi us tak na pahuche…  
+    par jo main hoon aaj,  
+    usmein uska hissa hamesha rahega.
+  </p>
+</footer>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <p>
+      Agar tum ye padh rahi ho…  
+      toh ek baat yaad rakhna —  
+      <br><br>
+      Maine tumse kabhi kuch maanga nahi.  
+      Bas tumhe mehsoos kiya…  
+      aur phir khud hi chhod diya.  
+      <br><br>
+      Kuch pyaar  
+      milne ke liye nahi hote…  
+      wo bas zinda reh jaate hain.
+    </p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+const events = document.querySelectorAll(".event");
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity=1;
+      entry.target.style.transform="translateY(0)";
+    }
+  });
+},{threshold:0.2});
+
+events.forEach(e=>observer.observe(e));
+
+// popup after scroll end
+window.addEventListener("scroll", ()=>{
+  if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 10){
+    document.getElementById("popup").classList.add("active");
+  }
+});
+
+function closePopup(){
+  document.getElementById("popup").classList.remove("active");
+}
+</script>
+
 </body>
 </html>
