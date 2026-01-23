@@ -10,54 +10,13 @@
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:"Georgia",serif;
+  font-family:"Georgia", serif;
 }
 
 body{
-  background:radial-gradient(circle at top,#141421,#050509);
-  color:#e6e6e6;
+  background:linear-gradient(180deg,#0b0b12,#020204);
+  color:#eaeaea;
   overflow-x:hidden;
-}
-
-/* PASSWORD SCREEN */
-.lock{
-  position:fixed;
-  inset:0;
-  background:#050509;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  z-index:1000;
-}
-
-.lock h1{
-  font-size:2.2rem;
-}
-
-.lock p{
-  color:#888;
-  margin:15px 0 25px;
-  max-width:400px;
-}
-
-.lock input{
-  padding:10px;
-  width:220px;
-  background:#0d0d16;
-  border:1px solid #333;
-  color:#eee;
-  text-align:center;
-}
-
-.lock button{
-  margin-top:15px;
-  padding:10px 30px;
-  background:none;
-  border:1px solid #555;
-  color:#aaa;
-  cursor:pointer;
 }
 
 /* HERO */
@@ -69,43 +28,90 @@ body{
   align-items:center;
   text-align:center;
   padding:20px;
+  animation:fadeIn 2s ease;
 }
 
-.hero h1{font-size:3rem;}
+.hero h1{
+  font-size:3rem;
+  letter-spacing:2px;
+}
+
 .hero p{
   margin-top:20px;
+  max-width:650px;
   color:#aaa;
-  max-width:600px;
+  font-size:1.1rem;
 }
 
 /* TIMELINE */
 .timeline{
   width:85%;
-  max-width:850px;
+  max-width:900px;
   margin:auto;
-  padding:80px 0;
+  padding:100px 0;
 }
 
 .event{
-  border-left:2px solid #444;
-  padding-left:25px;
-  margin-bottom:60px;
+  border-left:2px solid #333;
+  padding-left:30px;
+  margin-bottom:80px;
   opacity:0;
-  transform:translateY(30px);
-  transition:1s ease;
+  transform:translateY(40px);
+  transition:1.2s ease;
 }
 
-.event span{color:#888;font-size:.85rem;}
-.event p{margin-top:10px;line-height:1.8;font-size:1.05rem;}
+.event span{
+  font-size:0.85rem;
+  color:#777;
+}
 
-.isolation{border-color:#6b5cff;}
-.closure{border-color:#3ddc97;}
+.event p{
+  margin-top:12px;
+  line-height:1.9;
+  font-size:1.05rem;
+}
 
-/* POPUP */
+.event.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.isolation{ border-color:#6b5cff; }
+.closure{ border-color:#3ddc97; }
+
+/* typing cursor */
+.cursor{
+  display:inline-block;
+  width:8px;
+  height:18px;
+  background:#aaa;
+  margin-left:4px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,50%,100%{opacity:1}
+  25%,75%{opacity:0}
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:80px 20px;
+  color:#666;
+  font-size:0.95rem;
+}
+
+/* FINAL POPUP */
 .popup{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.9);
+  background:rgba(0,0,0,0.92);
   display:flex;
   justify-content:center;
   align-items:center;
@@ -121,92 +127,156 @@ body{
 }
 
 .popup-box{
-  background:#0d0d16;
-  border:1px solid #333;
-  padding:45px;
-  max-width:550px;
+  background:#0c0c14;
+  border:1px solid #2a2a2a;
+  padding:50px;
+  max-width:600px;
   text-align:center;
 }
 
 .popup-box p{
-  line-height:1.9;
-  font-size:1.1rem;
+  font-size:1.15rem;
+  line-height:2;
 }
 
 .popup-box button{
-  margin-top:30px;
-  padding:10px 25px;
+  margin-top:35px;
+  padding:10px 30px;
   background:none;
   border:1px solid #555;
   color:#aaa;
   cursor:pointer;
-}
-
-footer{
-  text-align:center;
-  padding:60px 20px;
-  color:#777;
 }
 </style>
 </head>
 
 <body>
 
-<!-- 🔐 LOCK -->
-<div class="lock" id="lock">
-  <h1>Before You Enter</h1>
-  <p>
-    Ye page har kisi ke liye nahi hai.  
-    Agar tum yahan ho,  
-    toh shayad wajah bhi tum hi ho.
-  </p>
-  <input type="password" id="pass" placeholder="Enter password">
-  <button onclick="unlock()">Enter</button>
-</div>
-
-<!-- 🎧 AUDIO -->
-<audio id="song" loop>
-  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_5b9bfc7b70.mp3" type="audio/mpeg">
-</audio>
-
 <section class="hero">
   <h1>A Quiet Journey</h1>
   <p>
-    Kuch log zindagi mein isliye nahi aate  
-    ke saath reh sakein…  
-    balki isliye aate hain  
-    ke hum kabhi pehle jaise na reh paayein.
+    Ye kahani pyaar ki nahi hai…  
+    ye us ladke ki hai  
+    jo saalon tak chup raha,  
+    aur aakhir mein khud ko samajh gaya.
   </p>
 </section>
 
 <section class="timeline">
 
-<div class="event" id="heartbeatEvent">
-  <span>End of Class 6 · Oral Test</span>
+<!-- CLASS 6 -->
+<div class="event">
+  <span>Class 6 · Online Classes</span>
   <p>
-    Hindi ma’am use daant rahi thi.  
-    Wo chup khadi thi.  
+    Online classes ke time  
+    ek ladki thi — Anum Rahi.  
+    Notes ke liye text karti thi.  
+    Baat simple thi, normal thi.  
     <br><br>
-    Main khada nahi hua…  
-    par uske baare mein sochna shuru kar diya.  
-    <br><br>
-    Us din wo  
-    mere dil aur dimag dono mein  
-    rehne lagi.
+    Tab nahi pata tha  
+    ke ye normal si baatein  
+    ek din itni bhaari yaad ban jaayengi.
   </p>
 </div>
 
-<div class="event isolation">
-  <span>Isolation</span>
-  <p id="typingText"></p>
+<!-- ORAL TEST / CRUSH -->
+<div class="event">
+  <span>End of Class 6 · Oral Test</span>
+  <p>
+    School mein oral test tha.  
+    Hindi ma’am use daant rahi thi.  
+    Wo khadi thi, chup-chaap.  
+    <br><br>
+    Mera dil zor se dhadka…  
+    par main khada nahi hua.  
+    Maine bas sochna shuru kiya.  
+    <br><br>
+    Us din ke baad  
+    wo sirf ek ladki nahi rahi —  
+    wo mere dil aur dimag  
+    dono mein rehne lagi.
+  </p>
 </div>
 
+<!-- CLASS 7 -->
+<div class="event">
+  <span>Class 7</span>
+  <p>
+    Class 7 mein hum baat karte the.  
+    Notes exchange hote the.  
+    Wo block nahi thi.  
+    <br><br>
+    Main paas tha,  
+    par bolne ki himmat nahi thi.  
+    Feelings thi…  
+    par zubaan chup thi.
+  </p>
+</div>
+
+<!-- CLASS 8 -->
+<div class="event">
+  <span>Class 8</span>
+  <p>
+    Class 8 mein hum sirf classmates the.  
+    Lekin meri nazar hamesha  
+    usi jagah ruk jaati thi.  
+    <br><br>
+    Malka ma’am bolti thi —  
+    <em>“Wahan kyun dekh rahe ho?”</em>  
+    <br><br>
+    Kaise samjhata…  
+    jab dil udhar tha  
+    toh aankhen bhi wahi jaati thi.
+  </p>
+</div>
+
+<!-- PROPOSAL -->
+<div class="event">
+  <span>After Leaving School</span>
+  <p>
+    Maine school chhod diya.  
+    Phir ek din propose kiya.  
+    <br><br>
+    Jawab tha — “No.”  
+    Saath mein ek warning ⚠️.  
+    <br><br>
+    Us din sirf reject nahi hua…  
+    main andar se bhi toot gaya.
+  </p>
+</div>
+
+<!-- CLASS 11 -->
+<div class="event">
+  <span>Class 11</span>
+  <p>
+    Phir hum friends bane.  
+    Sab normal lagne laga.  
+    <br><br>
+    Lekin ek din usne kaha —  
+    “Main bhai-behen ka rishta rakhna chahti hoon.”  
+    <br><br>
+    Maine haan keh diya.  
+    Aur dil ne chup-chaap  
+    haar maan li.
+  </p>
+</div>
+
+<!-- ISOLATION (TYPING) -->
+<div class="event isolation">
+  <span>Isolation</span>
+  <p id="typing"></p>
+</div>
+
+<!-- CLOSURE -->
 <div class="event closure">
   <span>23 January 2026</span>
   <p>
-    Maine usey behen maana.  
+    Is din maine usey behen maana.  
     Apni feelings ko khud hi khatam kiya.  
-    Kyunki sab pyaar paane ke liye nahi hote.
+    <br><br>
+    Kyunki kabhi-kabhi  
+    kisi ko chhod dena hi  
+    khud ko bachana hota hai.
   </p>
 </div>
 
@@ -214,67 +284,57 @@ footer{
 
 <footer>
   <p>
-    Shayad ye kahani kabhi us tak na pahuche…  
-    par ye dil yahin ruk gaya.
+    Ye kahani yahin khatam hoti hai…  
+    par iska dard nahi.
   </p>
 </footer>
 
-<!-- 💔 FINAL POPUP -->
+<!-- FINAL POPUP -->
 <div class="popup" id="popup">
   <div class="popup-box">
     <p>
-      Agar tum ye padh rahi ho…  
-      toh shayad tum samajh chuki ho.  
+      Agar tum yahan tak pahunchi ho…  
+      toh ek baat jaan lo.  
       <br><br>
-      Maine tumhe chaha,  
-      par kabhi tumhe paane ki zid nahi ki.  
+      Maine tumhe kabhi paane ki zid nahi ki.  
+      Maine bas tumhe  
+      apne dil se nikalna seekha.  
       <br><br>
-      Kuch log hamari zindagi mein  
-      reh kar nahi…  
-      bas dil mein reh jaate hain.
+      Kuch log zindagi mein  
+      saath rehne ke liye nahi aate…  
+      wo hume strong banane ke liye aate hain.
     </p>
     <button onclick="closePopup()">Close</button>
   </div>
 </div>
 
 <script>
-/* PASSWORD */
-function unlock(){
-  const p=document.getElementById("pass").value;
-  if(p==="23Jan2026"){
-    document.getElementById("lock").style.display="none";
-    const song=document.getElementById("song");
-    song.volume=0.25;
-    song.play();
-  }else{
-    alert("Password galat hai.");
-  }
-}
-
-/* FADE IN */
+/* reveal animation */
 const events=document.querySelectorAll(".event");
-const observer=new IntersectionObserver(entries=>{
+const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
-      e.target.style.opacity=1;
-      e.target.style.transform="translateY(0)";
+      e.target.classList.add("show");
     }
   });
-},{threshold:.2});
-events.forEach(e=>observer.observe(e));
+},{threshold:0.2});
+events.forEach(e=>obs.observe(e));
 
-/* TYPING */
+/* typing isolation */
 const text=`Isolation mein maine seekha
-khud ke saath rehna.
+akela rehna kamzori nahi hoti.
 
 The Art of Seduction,
 The Laws of Human Nature.
+
+Maine reaction nahi,
+control seekha.
 
 Maine kisi ko jeetna nahi seekha.
 Maine apna emotional self master karna seekha.`;
 
 let i=0;
-const box=document.getElementById("typingText");
+const box=document.getElementById("typing");
 
 function type(){
   if(i<text.length){
@@ -284,16 +344,16 @@ function type(){
   }
 }
 
-const isoObserver=new IntersectionObserver(entries=>{
+const isoObs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting && box.innerHTML===""){
       type();
     }
   });
-},{threshold:.6});
-isoObserver.observe(box);
+},{threshold:0.6});
+isoObs.observe(box);
 
-/* POPUP */
+/* popup at end */
 window.addEventListener("scroll",()=>{
   if(window.innerHeight+window.scrollY>=document.body.offsetHeight-5){
     document.getElementById("popup").classList.add("active");
